@@ -1,7 +1,9 @@
 @baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzgwNTY2NzE4LCJleHAiOjE3ODA1NzAzMTh9.ujW3CJs25WBXX47_a4nCRw5dVO1YhIAvvWmjrBajNFY
 
 ### Get all QCMs via gateway
 GET {{baseUrl}}/api/qcms
+Authorization: Bearer {{token}}
 
 ### Via gateway — Create QCM
 POST {{baseUrl}}/api/qcms
@@ -51,3 +53,30 @@ Content-Type: application/json
 
 ### Get health of gateway
 GET {{baseUrl}}/health
+
+###
+
+### POST register a user
+POST {{baseUrl}}/auth/local/register
+Content-Type: application/json
+
+{
+  "name": "Jeremy",
+  "email": "jeremy@jeremy.com",
+  "password": "ceciEstUnMotDePasse"
+}
+
+###
+
+### POST login
+POST {{baseUrl}}/auth/local
+Content-Type: application/json
+
+{
+  "email": "jeremy@jeremy.com",
+  "password": "ceciEstUnMotDePasse"
+}
+
+### GET /users/me
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{token}}

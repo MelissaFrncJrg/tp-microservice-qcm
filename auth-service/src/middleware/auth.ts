@@ -11,6 +11,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction) 
   try {
     const token = header.slice(7)
     const payload = jwt.verify(token, process.env.JWT_SECRET!) as { id: number }
+    console.log('Authenticated user ID:', token, payload.id)
     res.locals.userId = payload.id
     next()
   } catch {
