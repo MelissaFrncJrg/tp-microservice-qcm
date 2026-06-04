@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Qcm {                                                              
+  id          Int      @id @default(autoincrement())
+  title     String
+  idQuestion1     Int
+  idQuestion2     Int
+  idQuestion3     Int?
+  idQuestion4      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  questions Question[]
+}
+
+model Question {
+  id           Int @id @default(autoincrement())
+  text              String
+  qcm               Qcm @relation(fields: [qcmId], references: [id], onDelete: Cascade)
+  qcmId             Int
+  correctResponseId Int
+  responses         Response[]
+  userAnswers       UserAnswer[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Response {
+  id          Int  @id @default(autoincrement())
+  text        String
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId  Int 
+  userAnswers UserAnswer[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  name        String
+  email       String       @unique
+  password    String
+  userAnswers UserAnswer[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model UserAnswer {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int
+  response   Response @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  responseId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, questionId])
+}

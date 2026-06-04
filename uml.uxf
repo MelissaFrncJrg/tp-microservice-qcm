@@ -1,0 +1,51 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>80</x><y>250</y><w>160</w><h>160</h></coordinates><panel_attributes>_Qcm_
+--
+    id        Int
+    title     String
+    idQuestion1     
+    idQuestion2    
+    idQuestion3?    
+    idQuestion4      
+    createdAt Date
+    updatedAt Date</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>40</x><y>570</y><w>210</w><h>170</h></coordinates><panel_attributes>_Question_
+--
+    id                Int
+    text              String
+    qcm               relation Qcm
+    qcmId             Int
+    correctResponseId Int
+    responses         Response[]
+    userAnswers       UserAnswer[]
+    createdAt         Date
+    updatedAt         Date</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>400</x><y>570</y><w>200</w><h>140</h></coordinates><panel_attributes>_Response_
+--
+    id          Int
+    text        String
+    question    relation Question
+    questionId  Int 
+    userAnswers UserAnswer[]
+    createdAt   Date
+    updatedAt   Date</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>150</x><y>400</y><w>50</w><h>190</h></coordinates><panel_attributes>lt=&lt;-
+m1=3..4
+m2=1..1</panel_attributes><additional_attributes>10;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>640</y><w>180</w><h>40</h></coordinates><panel_attributes>lt=&lt;-
+m1=1..n
+m2=1..1</panel_attributes><additional_attributes>160;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>410</x><y>300</y><w>210</w><h>140</h></coordinates><panel_attributes>_UserAnswer_
+--
+    id         Int
+    userId     String
+    question   relation Question
+    questionId Int
+    response   relation Response
+    responseId Int
+    createdAt  Date</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>430</y><w>50</w><h>160</h></coordinates><panel_attributes>lt=&lt;-
+m1=1..n
+m2=1..1</panel_attributes><additional_attributes>10;10;10;140</additional_attributes></element><element><id>UMLClass</id><coordinates><x>380</x><y>80</y><w>250</w><h>120</h></coordinates><panel_attributes>_User_
+--
+    id         Int
+    name   String
+    email    String    unique
+    password       String
+    userAnswers      relation  UserAnswers</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>480</x><y>190</y><w>50</w><h>130</h></coordinates><panel_attributes>lt=&lt;-
+m1=1..n
+m2=1..1</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>430</y><w>200</w><h>160</h></coordinates><panel_attributes>lt=&lt;-
+m1=1..1</panel_attributes><additional_attributes>10;140;180;10</additional_attributes></element></diagram>

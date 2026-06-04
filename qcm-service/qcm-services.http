@@ -1,0 +1,111 @@
+@baseUrl = http://localhost:3001
+@qcmId = 2
+@responseId = 13
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgwNDA1NTgyLCJleHAiOjE3ODA0MDkxODJ9.yVS6omsDvU5Nx-5-PeM7zk0iUULrznNBrZi5ar4sEGQ
+
+### POST register a user
+POST {{baseUrl}}/users/register
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com",
+  "password": "secret123"
+}
+
+###
+
+### POST login
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+  "email": "alice@alice.com",
+  "password": "secret123"
+}
+
+###
+
+### GET all QCMs (public)
+GET {{baseUrl}}/qcms
+
+###
+
+### GET QCM by ID (public)
+GET {{baseUrl}}/qcms/{{qcmId}}
+
+###
+
+### GET next unanswered question (auth required)
+GET {{baseUrl}}/qcms/{{qcmId}}/question
+Authorization: Bearer {{token}}
+
+###
+
+### GET score of a QCM (auth required)
+GET {{baseUrl}}/qcms/{{qcmId}}/result
+Authorization: Bearer {{token}}
+
+###
+
+### POST create a QCM
+POST {{baseUrl}}/qcms
+Content-Type: application/json
+
+{
+  "title": "QCM de mathématiques",
+  "questions": [
+    {
+      "text": "Combien font 2 + 2 ?",
+      "correctResponseIndex": 1,
+      "responses": [
+        { "text": "3" },
+        { "text": "4" },
+        { "text": "5" }
+      ]
+    },
+    {
+      "text": "Quelle est la racine carrée de 9 ?",
+      "correctResponseIndex": 0,
+      "responses": [
+        { "text": "3" },
+        { "text": "4" },
+        { "text": "9" }
+      ]
+    },
+    {
+      "text": "Combien font 10 × 10 ?",
+      "correctResponseIndex": 2,
+      "responses": [
+        { "text": "10" },
+        { "text": "20" },
+        { "text": "100" }
+      ]
+    },
+    {
+      "text": "Combien font 15 - 7 ?",
+      "correctResponseIndex": 1,
+      "responses": [
+        { "text": "7" },
+        { "text": "8" },
+        { "text": "9" }
+      ]
+    }
+  ]
+}
+
+###
+
+### POST submit an answer (auth required)
+POST {{baseUrl}}/qcms/{{qcmId}}/response
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "responseId": {{responseId}}
+}
+
+###
+
+### DELETE QCM by ID (public)
+DELETE {{baseUrl}}/qcms/{{qcmId}}

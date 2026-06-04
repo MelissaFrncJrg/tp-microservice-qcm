@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3000/api/qcms
+
+### Get all QCMs via gateway
+GET {{baseUrl}}
+
+### Via gateway — Create QCM
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Capitales du monde",
+  "questions": [
+    {
+      "text": "Quelle est la capitale de l'Australie ?",
+      "correctResponseIndex": 2,
+      "responses": [
+        { "text": "Sydney" },
+        { "text": "Melbourne" },
+        { "text": "Canberra" }
+      ]
+    },
+    {
+      "text": "Quelle ville est la capitale du Brésil ?",
+      "correctResponseIndex": 0,
+      "responses": [
+        { "text": "Brasília" },
+        { "text": "Rio de Janeiro" },
+        { "text": "São Paulo" }
+      ]
+    },
+    {
+      "text": "Quelle est la capitale du Canada ?",
+      "correctResponseIndex": 2,
+      "responses": [
+        { "text": "Toronto" },
+        { "text": "Montréal" },
+        { "text": "Ottawa" }
+      ]
+    },
+    {
+      "text": "Quelle est la capitale de la Nouvelle-Zélande ?",
+      "correctResponseIndex": 1,
+      "responses": [
+        { "text": "Auckland" },
+        { "text": "Wellington" },
+        { "text": "Christchurch" }
+      ]
+    }
+  ]
+}
+
+### Get health of gateway
+GET http://localhost:3000/health
