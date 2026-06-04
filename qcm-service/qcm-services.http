@@ -27,7 +27,7 @@ Content-Type: application/json
 ###
 
 ### GET all QCMs (public)
-GET {{baseUrl}}/qcms
+GET {{baseUrl}}/api/qcms
 
 ###
 
