@@ -23,8 +23,6 @@ Content-Type: application/json
   "password": "ceciEstUnMotDePasse"
 }
 
-###
-
 ### GET /users/me
 GET {{baseUrl}}/users/me
 Authorization: Bearer {{token}}
