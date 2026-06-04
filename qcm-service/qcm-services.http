@@ -3,29 +3,6 @@
 @responseId = 13
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzgwNDA1NTgyLCJleHAiOjE3ODA0MDkxODJ9.yVS6omsDvU5Nx-5-PeM7zk0iUULrznNBrZi5ar4sEGQ
 
-### POST register a user
-POST {{baseUrl}}/users/register
-Content-Type: application/json
-
-{
-  "name": "Alice",
-  "email": "alice@example.com",
-  "password": "secret123"
-}
-
-###
-
-### POST login
-POST {{baseUrl}}/users/login
-Content-Type: application/json
-
-{
-  "email": "alice@alice.com",
-  "password": "secret123"
-}
-
-###
-
 ### GET all QCMs (public)
 GET {{baseUrl}}/api/qcms
 

@@ -1,0 +1,30 @@
+@baseUrl=http://localhost:3002
+
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzgwNTY0NzM5LCJleHAiOjE3ODA1NjgzMzl9.3G3BNyVLLtu_sINipgBi_uelrv0tqy_ymLRj8g6TGd8
+
+### POST register a user
+POST {{baseUrl}}/auth/local/register
+Content-Type: application/json
+
+{
+  "name": "Jeremy",
+  "email": "jeremy@jeremy.com",
+  "password": "ceciEstUnMotDePasse"
+}
+
+###
+
+### POST login
+POST {{baseUrl}}/auth/local
+Content-Type: application/json
+
+{
+  "email": "jeremy@jeremy.com",
+  "password": "ceciEstUnMotDePasse"
+}
+
+###
+
+### GET /users/me
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{token}}

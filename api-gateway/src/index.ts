@@ -4,7 +4,8 @@ import { createProxyMiddleware } from 'http-proxy-middleware'
 
 const app = express()
 
-const QCM_SERVICE_URL = process.env.QCM_SERVICE_URL ?? 'http://localhost:3001/api/'
+const QCM_SERVICE_URL = process.env.QCM_SERVICE_URL
+const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL
 
 /** @type {import('http-proxy-middleware').RequestHandler<import('express').Request, import('express').Response>} */
 const qcmProxy = createProxyMiddleware({
@@ -12,7 +13,14 @@ const qcmProxy = createProxyMiddleware({
   changeOrigin: true,
 })
 
-app.use('/api/', qcmProxy)
+const authProxy = createProxyMiddleware({
+  target: AUTH_SERVICE_URL,
+  changeOrigin: true,
+})
+
+app.use('/auth', authProxy)
+
+app.use('/api/qcms', qcmProxy)
 
 app.get('/health', (_, res) => res.json({ status: 'ok', service: 'api-gateway' }))
 
